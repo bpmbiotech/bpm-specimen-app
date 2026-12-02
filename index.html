@@ -4,12 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
+<meta name="color-scheme" content="light">
 <title>BPM 檢體管理系統</title>
-<link rel="stylesheet" href="assets/style.css?v=202611261422">
+<link rel="stylesheet" href="assets/style.css?v=202612021108">
 </head>
 <body>
 <header class="top">
-  <div class="brand">BPM檢體管理系統<span class="badge">原型 · 本機資料</span></div>
+  <div class="brand">檢體管理系統<span class="badge">原型 · 本機資料</span></div>
   <nav class="tabs" id="tabs">
     <a href="#map" data-v="map">冰箱地圖</a>
     <a href="#dist" data-v="dist" title="各 Study 在各冰箱的檢體數">檢體分布</a>
@@ -22,7 +23,7 @@
     <a href="#merge" data-v="merge" class="tool" title="規劃工具：只產生清單，不會寫入資料">整併規劃</a>
   </nav>
   <div class="role">角色
-    <select id="role">
+    <select id="role" aria-label="角色">
       <option value="operator">operator</option>
       <option value="admin">admin</option>
     </select>
@@ -55,8 +56,8 @@
   <div class="panel" id="userpanel" style="max-width:520px"></div>
 </div>
 
-<script src="assets/cloud.config.js?v=202611261422"></script>
-<script src="assets/cloud.js?v=202611261422"></script>
-<script src="assets/boot.js?v=202611261422"></script>
+<script src="assets/cloud.config.js?v=202612021108"></script>
+<script src="assets/cloud.js?v=202612021108"></script>
+<script src="assets/boot.js?v=202612021108"></script>
 </body>
 </html>

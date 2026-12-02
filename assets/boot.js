@@ -69,26 +69,26 @@
     if (!el) {
       el = document.createElement("div");
       el.id = "bootmask";
-      el.style.cssText = "position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;background:#f2f4f8;font-family:inherit";
+      el.style.cssText = "position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;background:var(--bg);font-family:inherit";
       document.body.appendChild(el);
     }
-    el.innerHTML = `<div style="width:340px;background:#fff;border:1px solid #dfe3ea;border-radius:12px;padding:24px;box-shadow:0 10px 30px rgba(20,40,80,.08)">
-      ${html}</div>`;
+    el.innerHTML = `<div class="authcard">${html}</div>`;
     return el;
   }
   function closeOverlay() { const el = document.getElementById("bootmask"); if (el) el.remove(); }
 
   function loginForm(err) {
     overlay(`
-      <h2 style="margin:0 0 4px;font-size:17px;color:#1F3864">BPM 檢體管理系統</h2>
-      <div style="color:#6b7280;font-size:12px;margin-bottom:14px">雲端模式 · 請以公司帳號登入</div>
-      ${err ? `<div style="background:#fdecea;color:#B03A2E;border-radius:6px;padding:8px 10px;font-size:12px;margin-bottom:10px">${err}</div>` : ""}
-      <label style="display:block;font-size:12px;color:#374151;margin-bottom:4px">Email</label>
-      <input id="ck_email" type="email" autocomplete="username" style="width:100%;box-sizing:border-box;padding:8px;border:1px solid #cfd6e4;border-radius:6px;margin-bottom:10px" value="${window.Cloud.sessionEmail() || ""}">
-      <label style="display:block;font-size:12px;color:#374151;margin-bottom:4px">密碼</label>
-      <input id="ck_pw" type="password" autocomplete="current-password" style="width:100%;box-sizing:border-box;padding:8px;border:1px solid #cfd6e4;border-radius:6px;margin-bottom:14px">
-      <button id="ck_go" style="width:100%;padding:9px;border:0;border-radius:6px;background:#1F3864;color:#fff;font-size:13px;cursor:pointer">登入</button>
-      <div style="font-size:11px;color:#9aa3b2;margin-top:12px;text-align:center">無帳號請洽系統管理員建立（app_user）</div>
+      <div class="brandline"><span class="mk">BPM</span><span class="nm">檢體管理系統</span></div>
+      <h2>登入</h2>
+      <div class="sub">雲端模式 · 請以公司帳號登入</div>
+      ${err ? `<div class="err">${err}</div>` : ""}
+      <label for="ck_email">Email</label>
+      <input id="ck_email" type="email" autocomplete="username" value="${window.Cloud.sessionEmail() || ""}">
+      <label for="ck_pw">密碼</label>
+      <input id="ck_pw" type="password" autocomplete="current-password">
+      <button id="ck_go" class="btn-primary">登入</button>
+      <div class="foot">無帳號請洽系統管理員建立（app_user）</div>
     `);
     const go = () => submit(document.getElementById("ck_email").value.trim(), document.getElementById("ck_pw").value);
     document.getElementById("ck_go").onclick = go;
@@ -96,16 +96,16 @@
   }
 
   function loading(msg, sub) {
-    overlay(`<div style="text-align:center;padding:10px 0">
-      <div style="font-size:13px;color:#1F3864;font-weight:600;margin-bottom:6px">${msg}</div>
-      <div style="font-size:12px;color:#6b7280">${sub || "首次載入約 5–10 秒"}</div></div>`);
+    overlay(`<div style="text-align:center;padding:8px 0 2px">
+      <div style="font-size:13px;color:var(--brand-800);font-weight:700;margin-bottom:6px">${msg}</div>
+      <div style="font-size:12px;color:var(--muted)">${sub || "首次載入約 5–10 秒"}</div></div>`);
   }
 
   function errorOverlay(msg, retry) {
-    const el = overlay(`<h2 style="margin:0 0 4px;font-size:16px;color:#B03A2E">讀取雲端資料失敗</h2>
-      <div id="boot_err" style="font-size:12px;color:#374151;margin:8px 0 14px;line-height:1.6;word-break:break-word"></div>
-      <button id="boot_retry" style="width:100%;padding:9px;border:0;border-radius:6px;background:#1F3864;color:#fff;font-size:13px;cursor:pointer">重試</button>
-      <div style="font-size:11px;color:#9aa3b2;margin-top:10px;text-align:center">若一直失敗，請確認 Supabase 專案沒有被暫停</div>`);
+    const el = overlay(`<h2 style="color:#B91C1C">讀取雲端資料失敗</h2>
+      <div id="boot_err" style="font-size:12px;color:#334155;margin:8px 0 14px;line-height:1.65;word-break:break-word"></div>
+      <button id="boot_retry" class="btn-primary">重試</button>
+      <div class="foot">若一直失敗，請確認 Supabase 專案沒有被暫停</div>`);
     el.querySelector("#boot_err").textContent = msg;
     el.querySelector("#boot_retry").onclick = retry;
   }
