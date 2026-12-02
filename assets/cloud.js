@@ -68,7 +68,11 @@
 
   async function call(path, opts = {}) {
     const t = await token();
-    if (!t) throw new Error("未登入或登入已過期");
+    if (!t) {
+      const e = new Error("未登入或登入已過期");
+      e.status = 401;   // 讓 boot.js 回到登入畫面，而不是停在「讀取失敗」
+      throw e;
+    }
     return raw(path, { ...opts, token: t, headers: { "Content-Type": "application/json", ...(opts.headers || {}) } });
   }
 
